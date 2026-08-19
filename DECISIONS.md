@@ -1,0 +1,8 @@
+### 1. Why this ingestion strategy over the obvious alternative?
+I chose a controlled, resilient ingestion approach using a low-risk public source rather than directly scraping platforms such as LinkedIn. The obvious alternative was a headless-browser scraper, but that introduces higher detection risk, greater infrastructure complexity, and a fragile dependency on browser fingerprints and changing page structure. The selected approach is easier to pace, monitor, retry, and adapt when a source changes or starts rate-limiting requests.
+
+### 2. One trade-off under the time limit
+I prioritized a working end-to-end ingestion pipeline and resilience handling over building a more sophisticated multi-source rotation system. With a full week, I would add source-specific adapters, stronger observability and alerting, configurable backoff/rate limits, and more comprehensive failure handling and tests. This would make the system easier to extend when one source changes or becomes unavailable.
+
+### 3. Where did you use AI tools?
+I used AI tools primarily for brainstorming implementation approaches, checking technical patterns, and accelerating development. I did not treat generated output as authoritative. I personally reviewed the implementation, tested the ingestion flow, verified the error-handling behavior, and changed parts of the generated approach where they did not fit the assignment or my design decisions. I can explain and defend the final implementation independently, rather than relying on the AI-generated reasoning.
